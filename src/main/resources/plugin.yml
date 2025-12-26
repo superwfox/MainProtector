@@ -1,0 +1,4 @@
+name: MainProtector
+version: '1'
+main: sudark2.Sudark.mainProtector.MainProtector
+api-version: '1.20'
