@@ -1,4 +1,4 @@
-package sudark2.Sudark.mainProtector;
+package sudark2.Sudark.mainProtector.File;
 
 import java.io.File;
 import java.io.FileReader;

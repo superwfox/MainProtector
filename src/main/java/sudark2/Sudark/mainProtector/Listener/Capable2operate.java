@@ -1,23 +1,21 @@
-package sudark2.Sudark.mainProtector;
+package sudark2.Sudark.mainProtector.Listener;
 
 import org.bukkit.Chunk;
 import org.bukkit.entity.Player;
+import sudark2.Sudark.mainProtector.File.FileManager;
 import sudark2.Sudark.mainProtector.File.XZCodec;
-
-import static sudark2.Sudark.mainProtector.File.FileManager.chunkLocs;
-import static sudark2.Sudark.mainProtector.MainProtector.worldName;
 
 public class Capable2operate {
 
     public static boolean checkOrNot(Chunk chunk, Player pl) {
-        return chunk.getWorld().getName().equals(worldName) && containsChunk(chunk);
+        String worldName = chunk.getWorld().getName();
+        return FileManager.isProtectedWorld(worldName) && containsChunk(chunk);
     }
 
     public static boolean containsChunk(Chunk chunk) {
-        int cx = chunk.getX();
-        int cz = chunk.getZ();
-        long chunkLoc = XZCodec.packXZ(cx, cz);
-        if (chunkLocs.contains(chunkLoc)) return true;
-        return false;
+        String worldName = chunk.getWorld().getName();
+        if (!FileManager.isProtectedWorld(worldName)) return false;
+        long chunkLoc = XZCodec.packXZ(chunk.getX(), chunk.getZ());
+        return FileManager.getChunks(worldName).contains(chunkLoc);
     }
 }
